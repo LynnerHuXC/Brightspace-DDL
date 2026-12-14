@@ -6,3 +6,5 @@ node_modules/
 source.json
 snapshot.json
 external/
+
+xcuserdata/

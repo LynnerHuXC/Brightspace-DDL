@@ -1,0 +1,59 @@
+name: BrightspaceDDL
+options:
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    # Avoid the on-disk compiler cache crash in SWBBuildService.
+    COMPILATION_CACHE_ENABLE_CACHING: "NO"
+targets:
+  DDLBridge:
+    type: tool
+    platform: macOS
+    sources:
+      - NativeBridge
+      - Sources/Core.swift
+      - Sources/External.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.brightspace.ddl.bridge
+  BrightspaceDDL:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - NativeBridge/Identity.swift
+      - path: Assets/AppIcon.icns
+        buildPhase: resources
+      - path: Extension
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: DDLBridge
+        link: false
+    settings:
+      base:
+        PRODUCT_NAME: Brightspace DDL
+        EXECUTABLE_NAME: BrightspaceDDL
+        PRODUCT_BUNDLE_IDENTIFIER: local.brightspace.ddl
+        INFOPLIST_FILE: Info.plist
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    preBuildScripts:
+      - name: Bundle Chrome bridge
+        script: |
+          set -eu
+          executables="$TARGET_BUILD_DIR/$EXECUTABLE_FOLDER_PATH"
+          mkdir -p "$executables"
+          cp "$BUILT_PRODUCTS_DIR/DDLBridge" "$executables/DDLBridge"
+        inputFiles:
+          - "$(BUILT_PRODUCTS_DIR)/DDLBridge"
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/DDLBridge"
+schemes:
+  BrightspaceDDL:
+    build:
+      targets:
+        BrightspaceDDL: all

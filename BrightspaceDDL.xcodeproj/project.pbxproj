@@ -1,0 +1,472 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		179D40D2D8CF60700474EE28 /* DDLBridge in Resources */ = {isa = PBXBuildFile; fileRef = 083BFDA07A57E71506CE9277 /* DDLBridge */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3868D6CD47C07299A33CD9C1 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CB2DAC202934117608A9DC /* Store.swift */; };
+		5F605FEF36954C04863E3C95 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 937937FA9D78F42F562C44F0 /* AppIcon.icns */; };
+		6E0A6B220F9BEC350A7214A1 /* Extension in Resources */ = {isa = PBXBuildFile; fileRef = 6A85AE30CC37AD1BEF24A933 /* Extension */; };
+		755B64E6168381D7EACE0B88 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6D75E145FBA2E30E0E8619 /* Identity.swift */; };
+		800D67F35431F38FE9307A3C /* ChromeSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD11AF1FC77DB04300FAC659 /* ChromeSetup.swift */; };
+		868EF52D6E2824CA34999FA8 /* AppMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01AAC1A2FA777209A121E6CF /* AppMenu.swift */; };
+		872E3C4C405CFC5483949DCE /* External.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF93E36D1B2B6EFA442046BB /* External.swift */; };
+		8B6B9EC39A019B8EF8FE311E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D978962E8CF306611F40CE /* App.swift */; };
+		8D0B922F8AC424BEC00097DD /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC98536093059BAC2C246137 /* Core.swift */; };
+		9042E62848C4C1EA250F3A14 /* External.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF93E36D1B2B6EFA442046BB /* External.swift */; };
+		91B3F198AC01A8E134B55148 /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC98536093059BAC2C246137 /* Core.swift */; };
+		91C45FEFE9834D68C67616CB /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCF0C54D1F143E0E1BC82503 /* main.swift */; };
+		AACE22B4F983DB29DD090BA2 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6D75E145FBA2E30E0E8619 /* Identity.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3716F3F627B835D4F0A7C4BD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50AAA9427743EE52B74759A4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C4F10636D0A08C2DC29E222;
+			remoteInfo = DDLBridge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01AAC1A2FA777209A121E6CF /* AppMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMenu.swift; sourceTree = "<group>"; };
+		083BFDA07A57E71506CE9277 /* DDLBridge */ = {isa = PBXFileReference; includeInIndex = 0; path = DDLBridge; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CFA40CA22B23582FB1D3CC3 /* BrightspaceDDL.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrightspaceDDL.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47D978962E8CF306611F40CE /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		6A85AE30CC37AD1BEF24A933 /* Extension */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Extension; sourceTree = SOURCE_ROOT; };
+		937937FA9D78F42F562C44F0 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		AC98536093059BAC2C246137 /* Core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core.swift; sourceTree = "<group>"; };
+		AD11AF1FC77DB04300FAC659 /* ChromeSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeSetup.swift; sourceTree = "<group>"; };
+		BF93E36D1B2B6EFA442046BB /* External.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = External.swift; sourceTree = "<group>"; };
+		CCF0C54D1F143E0E1BC82503 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		F5CB2DAC202934117608A9DC /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		FF6D75E145FBA2E30E0E8619 /* Identity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Identity.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		542FEAAA9E022A890E82D9A1 = {
+			isa = PBXGroup;
+			children = (
+				6A85AE30CC37AD1BEF24A933 /* Extension */,
+				5BBEE2DE5E7C96F2C156B589 /* Assets */,
+				D618BA1068C968AF4E9224D4 /* NativeBridge */,
+				A864430EE6C957436E7E3969 /* Sources */,
+				CBF3618DE719108423AE489A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5BBEE2DE5E7C96F2C156B589 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				937937FA9D78F42F562C44F0 /* AppIcon.icns */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		A864430EE6C957436E7E3969 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				47D978962E8CF306611F40CE /* App.swift */,
+				01AAC1A2FA777209A121E6CF /* AppMenu.swift */,
+				AD11AF1FC77DB04300FAC659 /* ChromeSetup.swift */,
+				AC98536093059BAC2C246137 /* Core.swift */,
+				BF93E36D1B2B6EFA442046BB /* External.swift */,
+				F5CB2DAC202934117608A9DC /* Store.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		CBF3618DE719108423AE489A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2CFA40CA22B23582FB1D3CC3 /* BrightspaceDDL.app */,
+				083BFDA07A57E71506CE9277 /* DDLBridge */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D618BA1068C968AF4E9224D4 /* NativeBridge */ = {
+			isa = PBXGroup;
+			children = (
+				FF6D75E145FBA2E30E0E8619 /* Identity.swift */,
+				CCF0C54D1F143E0E1BC82503 /* main.swift */,
+			);
+			path = NativeBridge;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3C4F10636D0A08C2DC29E222 /* DDLBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2BDC2B33C2D2F7AD5B9DC897 /* Build configuration list for PBXNativeTarget "DDLBridge" */;
+			buildPhases = (
+				A146A5C1BF7EE7D0ADFE4DDC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DDLBridge;
+			packageProductDependencies = (
+			);
+			productName = DDLBridge;
+			productReference = 083BFDA07A57E71506CE9277 /* DDLBridge */;
+			productType = "com.apple.product-type.tool";
+		};
+		A46119608F8644B99578F00F /* BrightspaceDDL */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BAE36934E8D86584D2DD3989 /* Build configuration list for PBXNativeTarget "BrightspaceDDL" */;
+			buildPhases = (
+				229C18C59C64D59F22FB07DE /* Bundle Chrome bridge */,
+				7E5B2F353F09A2EDCE5571F7 /* Sources */,
+				CB32F43D1A9E571427DF2F91 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				57553E5DEF2744FBD8548E16 /* PBXTargetDependency */,
+			);
+			name = BrightspaceDDL;
+			packageProductDependencies = (
+			);
+			productName = BrightspaceDDL;
+			productReference = 2CFA40CA22B23582FB1D3CC3 /* BrightspaceDDL.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		50AAA9427743EE52B74759A4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3C4F10636D0A08C2DC29E222 = {
+						ProvisioningStyle = Manual;
+					};
+					A46119608F8644B99578F00F = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 1881281559E6FC6498A55638 /* Build configuration list for PBXProject "BrightspaceDDL" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 542FEAAA9E022A890E82D9A1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CBF3618DE719108423AE489A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A46119608F8644B99578F00F /* BrightspaceDDL */,
+				3C4F10636D0A08C2DC29E222 /* DDLBridge */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CB32F43D1A9E571427DF2F91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F605FEF36954C04863E3C95 /* AppIcon.icns in Resources */,
+				6E0A6B220F9BEC350A7214A1 /* Extension in Resources */,
+				179D40D2D8CF60700474EE28 /* DDLBridge in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		229C18C59C64D59F22FB07DE /* Bundle Chrome bridge */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/DDLBridge",
+			);
+			name = "Bundle Chrome bridge";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/DDLBridge",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexecutables=\"$TARGET_BUILD_DIR/$EXECUTABLE_FOLDER_PATH\"\nmkdir -p \"$executables\"\ncp \"$BUILT_PRODUCTS_DIR/DDLBridge\" \"$executables/DDLBridge\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7E5B2F353F09A2EDCE5571F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B6B9EC39A019B8EF8FE311E /* App.swift in Sources */,
+				868EF52D6E2824CA34999FA8 /* AppMenu.swift in Sources */,
+				800D67F35431F38FE9307A3C /* ChromeSetup.swift in Sources */,
+				8D0B922F8AC424BEC00097DD /* Core.swift in Sources */,
+				872E3C4C405CFC5483949DCE /* External.swift in Sources */,
+				AACE22B4F983DB29DD090BA2 /* Identity.swift in Sources */,
+				3868D6CD47C07299A33CD9C1 /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A146A5C1BF7EE7D0ADFE4DDC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91B3F198AC01A8E134B55148 /* Core.swift in Sources */,
+				9042E62848C4C1EA250F3A14 /* External.swift in Sources */,
+				755B64E6168381D7EACE0B88 /* Identity.swift in Sources */,
+				91C45FEFE9834D68C67616CB /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		57553E5DEF2744FBD8548E16 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3C4F10636D0A08C2DC29E222 /* DDLBridge */;
+			targetProxy = 3716F3F627B835D4F0A7C4BD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1BB07D5E14C2FB8306436A1F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMPILATION_CACHE_ENABLE_CACHING = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5E50A8C8C5FA0CA276D31E0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = BrightspaceDDL;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.brightspace.ddl;
+				PRODUCT_NAME = "Brightspace DDL";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		66ECC368E380ACA26356D2E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = BrightspaceDDL;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.brightspace.ddl;
+				PRODUCT_NAME = "Brightspace DDL";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		80AF48915C8C1D677FED3B97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.brightspace.ddl.bridge;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A0FC8223FC7E40187DC839F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMPILATION_CACHE_ENABLE_CACHING = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B5C84DD8BF5942C46201CB12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.brightspace.ddl.bridge;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1881281559E6FC6498A55638 /* Build configuration list for PBXProject "BrightspaceDDL" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0FC8223FC7E40187DC839F3 /* Debug */,
+				1BB07D5E14C2FB8306436A1F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2BDC2B33C2D2F7AD5B9DC897 /* Build configuration list for PBXNativeTarget "DDLBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5C84DD8BF5942C46201CB12 /* Debug */,
+				80AF48915C8C1D677FED3B97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BAE36934E8D86584D2DD3989 /* Build configuration list for PBXNativeTarget "BrightspaceDDL" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E50A8C8C5FA0CA276D31E0E /* Debug */,
+				66ECC368E380ACA26356D2E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 50AAA9427743EE52B74759A4 /* Project object */;
+}
