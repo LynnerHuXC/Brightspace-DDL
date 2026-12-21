@@ -1,6 +1,6 @@
 # Brightspace DDL
 
-App 1.6 / Chrome 扩展 1.2 支持 ALEKS。登录后打开课程的 **Assignments**，扩展读取 Due 列。作业有变动时请刷新该页面。页面未注明时区时按纽约时间换算，分数不用于推断提交状态。更新 App 后请重新加载内置扩展并确认 ALEKS 网站权限。
+App 1.7 内置 Chrome 扩展安装助手。扩展 1.2 支持 ALEKS。登录后打开课程的 **Assignments**，扩展读取 Due 列。作业有变动时请刷新该页面。页面未注明时区时按纽约时间换算，分数不用于推断提交状态。更新 App 后请重新加载内置扩展并确认 ALEKS 网站权限。
 
 <img src="Assets/icon.svg" width="96" alt="Purple B on a white background">
 
@@ -14,11 +14,25 @@ App 1.6 / Chrome 扩展 1.2 支持 ALEKS。登录后打开课程的 **Assignment
 
 需要 Apple Silicon Mac、macOS 13 或更新版本。当前构建脚本仅支持 arm64。
 
-1. 从 [GitHub Releases](https://github.com/LynnerHuXC/Brightspace-DDL/releases) 下载 App ZIP 并解压。
-2. 如需从源码构建，请安装 Xcode Command Line Tools，然后在项目目录运行 `bash build.sh`。
-3. 将 `Brightspace DDL.app` 放入用户目录的 `Applications` 文件夹并打开。
-4. App 1.5 起会在启动时自动配置 Chrome 连接，无需 Python，也支持系统的 `/Applications`。打开 App 设置，点击“打开扩展文件夹”，然后在 Chrome 的 `chrome://extensions` 开启开发者模式，选择“加载已解压的扩展程序”并选中这个 `Extension` 目录。
-5. 刷新已登录的课程页面，点击扩展查看同步状态。
+1. 从 [GitHub Releases](https://github.com/LynnerHuXC/Brightspace-DDL/releases) 下载 `BrightspaceDDL.zip` 并解压。**解压后只有一个 App 是正常的，扩展已内置。**
+2. 将 `Brightspace DDL.app` 拖到「应用程序」后打开。首次启动会显示设置，之后从菜单栏的 **DDL → 齿轮** 进入。
+3. 只用 Brightspace 的用户可直接连接日历。需要 Gradescope、WebAssign、Keenly 或 ALEKS 的用户请点击 **安装 Chrome 扩展…**（App 1.7 起）。
+
+### AI 辅助安装（可选）
+
+在设置顶部点击「复制安装指令」，将指令粘贴给你信任且能操作 Mac 的 AI 助手。指令包含本机 App 和扩展的路径、版本及预期扩展 ID，路径可能包含 Mac 用户名。点击复制不会自动发送信息或启动安装。
+
+### 在 Chrome 中加载扩展
+
+1. 在助手中点「复制 chrome://extensions 并打开 Chrome」。在 Chrome 按 ⌘L、⌘V，再按回车。
+2. 开启右上角 **开发者模式（Developer mode）**，把助手里的蓝色 **Extension** 文件夹拖到扩展管理页空白处。
+3. 确认 **DDL 课程同步** 已启用，刷新已登录的课程作业页。约一分钟后查看 DDL 的「网页来源」。
+
+**拖入无反应？** 在助手中点「复制扩展路径」，再点 Chrome 的「加载已解压的扩展程序（Load unpacked）」。在文件选择窗口按 ⇧⌘G、⌘V、回车，再点「选择」。旧版 App 可用「打开扩展文件夹」从访达拖入。
+
+请保留 App 在原位置。更新时先退出并原位替换 App，重新打开后在 Chrome 扩展管理页点击扩展的重新加载按钮。若原来加载的是另外下载的文件夹，请改用助手加载内置版本。
+
+如需从源码构建，请安装 Xcode Command Line Tools，然后在项目目录运行 `bash build.sh`。
 
 App 使用本地临时签名，尚未经过 Apple 开发者公证。请先审阅源码，或在自己的 Mac 上构建。
 
@@ -75,4 +89,4 @@ bash build.sh
 
 保持 Keenly Tasks 标签页及登录。每小时/扩展“立即同步”会打开临时后台 Tasks 页，读取动态加载后的列表，然后自动关闭；失败时一分钟后清理并保留旧缓存。不会打开答题或提交页面。新增的 Keenly 网站访问权限需在 Chrome 确认。
 
-给另一台 Mac 更新时，同时传新版 `dist/BrightspaceDDL.zip` 和整个 `Extension` 目录：先替换 App，再在 Chrome 扩展管理页面重新加载扩展并确认 Keenly 权限。保留原有安装路径，原生连接配置无需重装。
+给另一台 Mac 更新时只需传新版 `dist/BrightspaceDDL.zip`，扩展已内置。

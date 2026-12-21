@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.item.button?.title = " DDL \(count)"
         }
         store.start()
-        if CommandLine.arguments.contains("--import-config") { show() }
+        if !UserDefaults.standard.bool(forKey: "hasLaunched") || CommandLine.arguments.contains("--import-config") { show() }
         UserDefaults.standard.set(true, forKey: "hasLaunched")
     }
     @objc func toggle() { if popover.isShown { popover.performClose(nil) } else { show() } }
@@ -72,6 +72,8 @@ struct Dashboard: View {
     @ObservedObject var store: DeadlineStore
     @ViewState private var settings = false
     @ViewState private var feed = ""
+    @ViewState private var promptCopied: Bool?
+    @ViewState private var copyAttempt = 0
     private let purple = Color(red: 0.70, green: 0.85, blue: 0.98)
 
     var body: some View {
@@ -124,6 +126,7 @@ struct Dashboard: View {
             Spacer()
             Text("\(items.count) 项截止日期").font(.subheadline).foregroundStyle(.secondary)
         }
+        if store.externalSources.isEmpty { installButton }
         sourceStatus
         if store.localSnapshot {
             Text("这是手动导入的 .ics 快照。要自动获取新增作业和改期，请在设置中添加订阅链接。")
@@ -206,19 +209,45 @@ struct Dashboard: View {
             .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.16)).frame(height: 1) }
     }
 
+    private var installButton: some View {
+        Button("安装 Chrome 扩展…") { ChromeInstaller.shared.show() }
+            .buttonStyle(.borderedProminent)
+    }
+
     private var settingsView: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Chrome 扩展安装").font(.headline)
-            Text(store.chromeSetupMessage).font(.caption)
-            Text("打开 Chrome 的 chrome://extensions，开启开发者模式，选择“加载已解压的扩展程序”，选中下方打开的 Extension 文件夹。安装后刷新课程页面。").font(.caption).foregroundStyle(.secondary)
-            HStack {
-                Button("打开扩展文件夹") {
-                    if let folder = Bundle.main.resourceURL?.appendingPathComponent("Extension") {
-                        NSWorkspace.shared.activateFileViewerSelecting([folder])
+            VStack(alignment: .leading, spacing: 9) {
+                Label("AI 辅助安装", systemImage: "sparkles").font(.headline)
+                Text("把指令粘贴给能操作 Mac 的 AI 助手，让它安装 Chrome 扩展并检查连接。指令包含本机安装路径。")
+                    .font(.callout).foregroundStyle(.secondary)
+                HStack {
+                    Button {
+                        promptCopied = ChromeSetup.copyInstallationPrompt()
+                        copyAttempt += 1
+                    } label: {
+                        Label("复制安装指令", systemImage: "doc.on.doc")
+                    }
+                    if let copied = promptCopied {
+                        Text(copied ? "已复制" : "复制失败，请重试")
+                            .font(.caption).foregroundStyle(copied ? Color.green : Color.orange)
                     }
                 }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(purple.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+            .task(id: copyAttempt) {
+                guard promptCopied != nil else { return }
+                do { try await Task.sleep(nanoseconds: 3_000_000_000) } catch { return }
+                promptCopied = nil
+            }
+            Text("同步其他课程平台").font(.headline)
+            Text("Gradescope、WebAssign、Keenly 和 ALEKS 需要 Chrome 扩展。只用 Brightspace 可跳过，直接在下方连接日历。").font(.callout)
+            HStack {
+                installButton
                 Button("修复 Chrome 连接") { store.setupChrome() }
             }
+            Text(store.chromeSetupMessage).font(.caption).foregroundStyle(.secondary)
             Divider()
             sourceStatus
             Text("提醒设置").font(.headline)
@@ -267,5 +296,91 @@ struct Dashboard: View {
                 }
             } catch { store.errorMessage = "导入失败：\(error.localizedDescription)" }
         }
+    }
+}
+
+// Keep the instructions visible when Chrome takes focus and the menu closes.
+@MainActor
+private final class ChromeInstaller {
+    static let shared = ChromeInstaller()
+    private let panel: NSPanel = {
+        let panel = NSPanel(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        panel.title = "DDL 课程同步 · Chrome 扩展安装助手"
+        panel.isReleasedWhenClosed = false
+        panel.hidesOnDeactivate = false
+        panel.level = .floating
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        return panel
+    }()
+
+    func show() {
+        do {
+            let folder = try ChromeSetup.extensionFolder()
+            try ChromeSetup.register()
+            let host = NSHostingController(rootView: ChromeGuide(folder: folder))
+            panel.contentViewController = host
+            panel.setContentSize(host.view.fittingSize)
+            panel.center()
+            panel.makeKeyAndOrderFront(nil)
+        } catch {
+            NSAlert(error: error).runModal()
+        }
+    }
+}
+
+private struct ChromeGuide: View {
+    let folder: URL
+    @ViewState private var feedback = ""
+    private let address = "chrome://extensions"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("1   打开 Chrome 扩展管理页").font(.headline)
+            Text("在 Chrome 按 ⌘L、⌘V，再按回车。").font(.callout)
+            Button("复制 chrome://extensions 并打开 Chrome") {
+                guard copy(address) else { return }
+                guard let chrome = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.google.Chrome") else {
+                    feedback = "未找到 Google Chrome，请先安装。"
+                    return
+                }
+                feedback = "地址已复制，请粘贴到 Chrome 地址栏。"
+                NSWorkspace.shared.openApplication(at: chrome, configuration: .init()) { _, error in
+                    if error != nil {
+                        DispatchQueue.main.async { feedback = "地址已复制，请手动打开 Chrome。" }
+                    }
+                }
+            }.buttonStyle(.borderedProminent)
+            Divider()
+            Text("2   打开右上角的「开发者模式」").font(.headline)
+            Text("将下面的文件夹拖到扩展管理页的空白处。")
+            Label("Extension", systemImage: "folder.fill")
+                .font(.title3.bold()).foregroundStyle(.blue)
+                .frame(maxWidth: .infinity).padding(14)
+                .background(Color.blue.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                .contentShape(Rectangle())
+                .onDrag { NSItemProvider(object: folder as NSURL) }
+            Text("无法拖入？点击「加载已解压的扩展程序」(Load unpacked)，在选取窗口按 ⇧⌘G，粘贴下方按钮复制的路径，回车后点「选择」。")
+                .font(.callout).foregroundStyle(.secondary)
+            HStack {
+                Button("复制扩展路径") {
+                    if copy(folder.path) { feedback = "已复制 Extension 文件夹路径。" }
+                }
+                Button("在访达中显示") { NSWorkspace.shared.activateFileViewerSelecting([folder]) }
+            }
+            Divider()
+            Text("3   确认「DDL 课程同步」已启用").font(.headline)
+            Text("刷新已登录的课程作业页，约一分钟后在 DDL 的「网页来源」查看同步结果。请保留 App 在原位置。").font(.callout)
+            Text(feedback).font(.caption).foregroundStyle(.secondary).frame(minHeight: 18)
+        }
+        .padding(22).frame(width: 390).fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func copy(_ text: String) -> Bool {
+        NSPasteboard.general.clearContents()
+        guard NSPasteboard.general.setString(text, forType: .string) else {
+            feedback = "复制失败，请重试。"
+            return false
+        }
+        return true
     }
 }

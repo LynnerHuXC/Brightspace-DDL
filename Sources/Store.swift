@@ -87,7 +87,7 @@ final class DeadlineStore: NSObject, ObservableObject, UNUserNotificationCenterD
     func setupChrome() {
         do {
             try ChromeSetup.register()
-            chromeSetupMessage = "Chrome 连接组件已配置，无需运行安装脚本。"
+            chromeSetupMessage = "本机连接组件已就绪。扩展是否启用请在 Chrome 中查看。"
         } catch { chromeSetupMessage = "Chrome 连接配置失败：\(error.localizedDescription)" }
     }
 
