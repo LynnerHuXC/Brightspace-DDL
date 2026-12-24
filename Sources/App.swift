@@ -68,31 +68,45 @@ struct FrostedPanel: NSViewRepresentable {
     func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
 
+private enum PanelAppearance: String {
+    case frosted, liquidGlass, solid
+
+    var resolved: Self {
+        if #available(macOS 26.0, *) { return self }
+        return self == .liquidGlass ? .frosted : self
+    }
+}
+
 struct Dashboard: View {
     @ObservedObject var store: DeadlineStore
-    @ViewState private var settings = false
+    @AppStorage("panelAppearance") private var panelAppearance: PanelAppearance = .frosted
+    @AppStorage("panelTransparency") private var transparency = 72.0
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @ViewState private var settings: Bool?
     @ViewState private var feed = ""
     @ViewState private var promptCopied: Bool?
     @ViewState private var copyAttempt = 0
     private let purple = Color(red: 0.70, green: 0.85, blue: 0.98)
 
+    private var showsSettings: Bool {
+        settings ?? (!store.configured && store.fetchedAt == nil && store.externalSources.isEmpty)
+    }
+
+    private var effectiveAppearance: PanelAppearance {
+        reduceTransparency ? .solid : panelAppearance.resolved
+    }
+
+    private var backgroundTransparency: Double {
+        transparency.isFinite ? min(100, max(0, transparency)) : 72
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                Image(systemName: "calendar.badge.clock").font(.title2).foregroundStyle(purple)
-                    .frame(width: 44, height: 44).background(.white.opacity(0.10), in: Circle())
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("DDL").font(.title2.bold())
-                    Text("纽约时间 · 每天 17:00 提醒").font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Button { settings.toggle() } label: { Image(systemName: settings ? "list.bullet" : "gearshape") }
-                    .help(settings ? "返回截止日期" : "设置").accessibilityLabel(settings ? "返回截止日期" : "设置")
-            }.padding(.horizontal, 24).padding(.top, 32).padding(.bottom, 20)
+            header
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    if settings || (!store.configured && store.fetchedAt == nil && store.externalSources.isEmpty) { settingsView }
+                    if showsSettings { settingsView }
                     else { deadlinesView }
                     if let error = store.externalError { Text(error).font(.caption).foregroundStyle(.orange) }
                     if let error = store.errorMessage { Label(error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange).font(.callout) }
@@ -110,12 +124,52 @@ struct Dashboard: View {
                 Button("退出") { NSApp.terminate(nil) }
             }.padding(20)
         }.frame(minWidth: 420, minHeight: 420)
-            .background(Color(red: 0.30, green: 0.40, blue: 0.48).opacity(0.28))
-            .background(FrostedPanel())
+            .background { panelBackground }
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(.white.opacity(0.22), lineWidth: 1))
             .preferredColorScheme(.dark)
             .tint(purple)
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "calendar.badge.clock").font(.title2).foregroundStyle(purple)
+                .frame(width: 44, height: 44).background(.white.opacity(0.10), in: Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text("DDL").font(.title2.bold())
+                Text("纽约时间 · 每天 17:00 提醒").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button { settings = !showsSettings } label: {
+                Image(systemName: showsSettings ? "list.bullet" : "gearshape")
+            }
+            .help(showsSettings ? "返回截止日期" : "设置")
+            .accessibilityLabel(showsSettings ? "返回截止日期" : "设置")
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .background {
+            if #available(macOS 26.0, *), effectiveAppearance == .liquidGlass {
+                Color.clear.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20))
+                    .allowsHitTesting(false)
+            }
+        }
+        .padding(.horizontal, 12).padding(.top, 24).padding(.bottom, 12)
+    }
+
+    @ViewBuilder private var panelBackground: some View {
+        if effectiveAppearance == .solid {
+            Color(nsColor: .windowBackgroundColor)
+        } else {
+            Color(red: 0.30, green: 0.40, blue: 0.48)
+                .opacity(1 - backgroundTransparency / 100)
+                .overlay {
+                    if effectiveAppearance == .liquidGlass {
+                        LinearGradient(colors: [purple.opacity(0.14), .clear],
+                                       startPoint: .topLeading, endPoint: .trailing)
+                    }
+                }
+                .background { FrostedPanel() }
+        }
     }
 
     @ViewBuilder private var deadlinesView: some View {
@@ -216,6 +270,8 @@ struct Dashboard: View {
 
     private var settingsView: some View {
         VStack(alignment: .leading, spacing: 16) {
+            appearanceSettings
+            Divider()
             VStack(alignment: .leading, spacing: 9) {
                 Label("AI 辅助安装", systemImage: "sparkles").font(.headline)
                 Text("把指令粘贴给能操作 Mac 的 AI 助手，让它安装 Chrome 扩展并检查连接。指令包含本机安装路径。")
@@ -271,6 +327,46 @@ struct Dashboard: View {
             if store.configured { Label("已连接 NYU 日历", systemImage: "checkmark.shield").foregroundStyle(.green).font(.caption) }
             Divider()
             Text("关闭窗口后仍在菜单栏运行；点击“退出”会停止同步和提醒。休眠、关机和专注模式可能延迟通知。").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var appearanceSettings: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("外观", systemImage: "paintpalette").font(.headline)
+            Picker("风格", selection: Binding(
+                get: { panelAppearance.resolved },
+                set: { panelAppearance = $0 }
+            )) {
+                Text("毛玻璃").tag(PanelAppearance.frosted)
+                if #available(macOS 26.0, *) {
+                    Text("Liquid Glass").tag(PanelAppearance.liquidGlass)
+                }
+                Text("纯色").tag(PanelAppearance.solid)
+            }
+            .pickerStyle(.segmented)
+
+            HStack {
+                Text("背景透明度")
+                    .accessibilityHidden(true)
+                Slider(value: Binding(
+                    get: { backgroundTransparency },
+                    set: { transparency = $0 }
+                ), in: 0...100, step: 1) {
+                    Text("背景透明度")
+                }
+                .labelsHidden()
+                .accessibilityValue(Text("\(Int(backgroundTransparency))%"))
+                Text("\(Int(backgroundTransparency))%")
+                    .monospacedDigit().foregroundStyle(.secondary)
+                    .frame(minWidth: 42, alignment: .trailing)
+                    .accessibilityHidden(true)
+            }
+            .disabled(effectiveAppearance == .solid)
+
+            if reduceTransparency {
+                Text("macOS 已开启「减少透明度」，当前使用纯色背景。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
     }
     private func save(_ value: String) {
